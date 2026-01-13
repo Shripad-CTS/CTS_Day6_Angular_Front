@@ -1,18 +1,5 @@
-<div class="min-h-screen flex flex-col items-center justify-center bg-gray-100">
-<div class="mb-6">
-    <h1>Employee Management System</h1>
-    </div>
-<br>
+<app-header></app-header>
 <div>
-
-    <div class="flex gap-4 mb-6">
-<button (click)="showLogin()" class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">login</button>
-
-
-<button (click)="showRegister()" class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Register</button>
+    <router-outlet></router-outlet>
 </div>
-<div class="w-full max-w-md bg-white p-6 rounded-xl shadow-md">
-<app-register *ngIf="activeView=='register'"></app-register>
-<app-login *ngIf="activeView=='login'"></app-login>
-</div>
-</div>
+<app-footer></app-footer>

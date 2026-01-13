@@ -4,6 +4,7 @@ import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { FormsModule } from '@angular/forms';
 import { PagesModule } from '../pages/pages.module';
+import { MatButtonModule } from "@angular/material/button";
 
 
 
@@ -15,8 +16,9 @@ import { PagesModule } from '../pages/pages.module';
   imports: [
     CommonModule,
     FormsModule,
-    PagesModule
-  ],
+    PagesModule,
+    MatButtonModule
+],
   exports:[
     LoginComponent,
     RegisterComponent

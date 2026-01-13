@@ -1,0 +1,70 @@
+ 
+ <div class="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+ <div class="bg-white max-w-3xl w-full rounded-xl shadow-lg overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-blue-600 text-white p-6">
+            <h2 class="text-2xl font-semibold">Employee Profile</h2>
+            <p class="text-sm opacity-90">Detailed employee information</p>
+        </div>
+
+        <!-- Details -->
+        <div class="p-6" *ngIf="employee as emp">
+            <div class="grid grid-cols-2 gap-y-4 gap-x-8 text-sm">
+
+                <div>
+                    <p class="text-gray-500">Name</p>
+                    <p class="font-medium text-gray-800">{{emp.name}}</p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500">Job Title</p>
+                    <p class="font-medium text-gray-800">{{emp.jobTitle}}</p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500">Department</p>
+                    <p class="font-medium text-gray-800">{{emp.department}}</p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500">Role</p>
+                    <p class="font-medium text-gray-800">{{emp.role}}</p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500">Salary</p>
+                    <p class="font-medium text-gray-800">
+                        ₹ {{emp.salary}}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500">Gender</p>
+                    <p class="font-medium text-gray-800">{{emp.gender}}</p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500">Email</p>
+                    <p class="font-medium text-blue-600">{{emp.email}}</p>
+                </div>
+
+                <div>
+                    <p class="text-gray-500">Mobile No</p>
+                    <p class="font-medium text-gray-800">{{emp.mobileNo}}</p>
+                </div>
+
+                <div class="col-span-2">
+                    <p class="text-gray-500">Address</p>
+                    <p class="font-medium text-gray-800">
+                        {{emp.address}}
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            
+        </div>
+    </div>
+    </div>

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { User } from 'src/app/models/user.model';
 import { AuthService } from 'src/app/services/auth.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
@@ -15,17 +16,22 @@ export class RegisterComponent {
     role:''
   };
 
-     constructor(private authService: AuthService) {}
-     
-     register(){
-        this.authService.register({ ...this.user });
-        alert('registration successful');
-        this.user = {
-    username: '',
-    password: '',
-    role: ''
-  };
-     }
-     
+     constructor(
+  private authService: AuthService,
+  private router: Router
+) {}
+
+register() {
+  const success = this.authService.register({ ...this.user });
+
+  if (!success) {
+    alert('User already exists');
+    return;
+  }
+
+  alert('Registration successful. Please login.');
+  this.router.navigate(['/login']); 
+}
+
 
 }
