@@ -6,7 +6,7 @@ import { User } from '../models/user.model';
 })
 export class AuthService {
 
-  private users: any[] = [];
+  private users: User[] = [];
 
     private loggedIn = false;
 

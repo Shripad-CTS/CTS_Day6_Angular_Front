@@ -20,4 +20,7 @@ getEmployeeDetail(id: string):Observable<Employee>{
   return this.http.get<Employee>(`${this.apiUrl}/EmployeeDetails/${id}`);
 }
 
+saveEmployee(employee:Employee):Observable<Employee>{
+  return this.http.post<Employee>(`${this.apiUrl}/saveForm`,employee);
+}
 }
