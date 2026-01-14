@@ -13,3 +13,9 @@ export class Employee{
   ){}
 
 }
+export interface EmployeePage {
+  content: Employee[];
+  totalPages: number;
+  totalElements: number;
+  number: number;
+}

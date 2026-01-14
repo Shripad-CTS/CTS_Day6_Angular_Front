@@ -4,11 +4,13 @@ import { EmployeeListComponent } from './pages/employee-list/employee-list.compo
 import { LoginComponent } from './auth/login/login.component';
 import { RegisterComponent } from './auth/register/register.component';
 import { EmpDetailComponent } from './pages/emp-detail/emp-detail.component';
+import { AddFormComponent } from './pages/add-form/add-form.component';
 
 const routes: Routes = [{path:"EmpList",component:EmployeeListComponent},
   {path:"login",component:LoginComponent},
   {path:"register",component:RegisterComponent},
-  {path:"ViewEmp/:id",component:EmpDetailComponent}
+  {path:"ViewEmp/:id",component:EmpDetailComponent},
+  {path:"employeeForm",component:AddFormComponent}
 ];
 
 @NgModule({

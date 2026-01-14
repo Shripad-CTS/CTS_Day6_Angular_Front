@@ -1,32 +1,121 @@
-
-
 <div class="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+    <div class="flex gap-4 mb-4 bg-white p-4 rounded-xl shadow">
+        <input type="text" placeholder="Search name or email" [(ngModel)]="search" (input)="onSearchChange()"
+            class="border p-2 rounded w-1/3" />
+
+        <select [(ngModel)]="department" (change)="onSearchChange()" class="border p-2 rounded">
+            <option value="">All Departments</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Sales">Sales</option>
+        </select>
+
+        <select [(ngModel)]="role" (change)="onSearchChange()" class="border p-2 rounded">
+            <option value="">All Roles</option>
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Employee">Employee</option>
+        </select>
+    </div>
+
     <table class="w-80% table-fixed border-collapse text-sm">
         <tr>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Name</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">JobTitle</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Department</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Address</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Email</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Gender</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Role</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Salary</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">MobileNo</th>
-            <th class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">Actions</th>
+            <th (click)="sort('name')"
+                class="cursor-pointer select-none border-b p-4 text-left font-medium text-gray-500 hover:text-black">
+                Name
+                <span *ngIf="sortBy === 'name'">
+                    {{ direction === "asc" ? "▲" : "▼" }}
+                </span>
+            </th>
+            <th
+                class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">
+                JobTitle
+            </th>
+            <th (click)="sort('department')"
+                class="cursor-pointer select-none border-b p-4 text-left font-medium text-gray-500 hover:text-black">
+                Department
+                <span *ngIf="sortBy === 'department'">
+                    {{ direction === "asc" ? "▲" : "▼" }}
+                </span>
+            </th>
+
+            <th
+                class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">
+                Address
+            </th>
+            <th
+                class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">
+                Email
+            </th>
+            <th
+                class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">
+                Gender
+            </th>
+            <th
+                class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">
+                Role
+            </th>
+            <th (click)="sort('salary')"
+                class="cursor-pointer select-none border-b p-4 text-left font-medium text-gray-500 hover:text-black">
+                Salary
+                <span *ngIf="sortBy === 'salary'">
+                    {{ direction === "asc" ? "▲" : "▼" }}
+                </span>
+            </th>
+
+            <th
+                class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">
+                MobileNo
+            </th>
+            <th
+                class="border-b border-gray-200 p-4 pt-0 pb-3 pl-8 text-left font-medium text-gray-400 dark:border-gray-600 dark:text-gray-200">
+                Actions
+            </th>
         </tr>
-    <tr *ngFor="let emp of employees">
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.name}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.jobTitle}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.department}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.address}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.email}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.gender}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.role}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.salary}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">{{emp.mobileNo}}</td>
-        <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400"> <button [routerLink]="['/ViewEmp', emp.id]" >
-      view Employee
-    </button></td>
-    </tr>
+        <tr *ngFor="let emp of employees">
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.name }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.jobTitle }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.department }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.address }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.email }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.gender }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.role }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.salary }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                {{ emp.mobileNo }}
+            </td>
+            <td class="border-b border-gray-100 p-4 pl-8 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                <button [routerLink]="['/ViewEmp', emp.id]">view Employee</button>
+            </td>
+        </tr>
     </table>
-</div>  
+    <div class="flex justify-center gap-4 mt-6">
+        <button (click)="prevPage()" [disabled]="page === 0" class="px-4 py-2 bg-gray-300 rounded disabled:opacity-50">
+            Prev
+        </button>
+
+        <span class="px-4 py-2"> Page {{ page + 1 }} of {{ totalPages }} </span>
+
+        <button (click)="nextPage()" [disabled]="page === totalPages - 1"
+            class="px-4 py-2 bg-gray-300 rounded disabled:opacity-50">
+            Next
+        </button>
+    </div>
+</div>
