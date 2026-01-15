@@ -38,6 +38,7 @@ export class EmployeeListComponent implements OnInit {
       direction: this.direction
     };
 
+
     this.employeeService.getEmployeesWithParam(params).subscribe({
       next: res => {
         this.employees = res.content;
@@ -80,4 +81,38 @@ export class EmployeeListComponent implements OnInit {
     }
   }
 
+deleteEmp(id:string){
+  this.employeeService.deleteEmployee(id).subscribe({
+    next:()=>{
+      console.log("deletion successful");
+
+       this.loadEmployees(); 
+    },
+    error:(err)=>{
+      console.log("employee error",err);
+    }
+  })
+
+
+}
+
+
+  exportCSV(){
+     const params: any = {
+      search: this.search,
+      department: this.department,
+      role: this.role,
+      sortBy: this.sortBy,
+      direction: this.direction
+    };
+
+    this.employeeService.getEmployeeWithCSV(params).subscribe(blob=>{
+      const url= window.URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="employees.csv";
+      a.click();
+      window.URL.revokeObjectURL(url);
+    })
+  }
 }

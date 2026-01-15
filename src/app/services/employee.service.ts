@@ -2,20 +2,16 @@ import { Injectable } from '@angular/core';
 import { Employee, EmployeePage } from '../models/Employee.model';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 @Injectable({
   providedIn: 'root'
 })
 export class EmployeeService {
-  private apiUrl = 'http://localhost:8080/Springmvc_Mongo/api/employees';
+  private apiUrl = environment.apiBaseUrl;
 
 
   constructor(private http: HttpClient) { }
 
-  // getEmployees() {
-  //   return this.http.get<Employee[]>(
-  //     this.apiUrl + "/EmployeeList"
-  //   );
-  // }
   getEmployeeDetail(id: string): Observable<Employee> {
     return this.http.get<Employee>(`${this.apiUrl}/EmployeeDetails/${id}`);
   }
@@ -24,7 +20,21 @@ export class EmployeeService {
     return this.http.post<Employee>(`${this.apiUrl}/saveForm`, employee);
   }
 
-  getEmployeesWithParam(params:any):Observable<EmployeePage>{
-  return this.http.get<EmployeePage>(`${this.apiUrl}/search/`,{params});
+  getEmployeesWithParam(params: any): Observable<EmployeePage> {
+    return this.http.get<EmployeePage>(`${this.apiUrl}/search/`, { params });
+  }
+
+  getEmployeeWithCSV(params: any) {
+    return this.http.get(`${this.apiUrl}/export/csv`, {
+      params,
+      responseType: 'blob'
+    });
+  }
+
+  deleteEmployee(id:string){
+    return this.http.delete(`${this.apiUrl}/delete/${id}`);
+  }
+  updateEmployee(id:string,employee:Employee){
+    return this.http.put<Employee>(`${this.apiUrl}/updateEmp/${id}`,employee);
   }
 }

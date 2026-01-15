@@ -27,7 +27,7 @@ isSubmitting = false;
       gender:['',Validators.required],
       email:['',[Validators.required,Validators.email]],
       address:['',Validators.required],
-      mobileNo:['',[Validators.required,Validators.pattern(/^(\+91[- ]?)?[6-9]\d{9}$/)]]
+      mobileNo:['',Validators.required]
 
     })
   }

@@ -1,0 +1,189 @@
+<div
+  class="min-h-screen bg-gradient-to-br from-indigo-100 via-blue-100 to-purple-100 flex items-center justify-center p-6"
+>
+  <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden">
+    <div *ngIf="isLoading" class="text-center p-10 text-gray-600">
+      Loading employee details...
+    </div>
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6">
+      <h2 class="text-3xl font-bold text-white text-center">
+        ✨ Edit Employee Details
+      </h2>
+      <p class="text-indigo-100 text-center mt-1">
+        Update employee information carefully
+      </p>
+    </div>
+
+    <!-- Form -->
+    <form
+      [formGroup]="employeeEditForm"
+      (ngSubmit)="submitForm()"
+      class="p-8 space-y-6"
+      *ngIf="!isLoading"
+    >
+      <!-- Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Name -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600">Full Name</label>
+          <input
+            formControlName="name"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            placeholder="Enter full name"
+          />
+        </div>
+        <div *ngIf="getError('name')" class="text-red-500 text-sm mt-1">
+          {{ getError("name") }}
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600"
+            >Email Address</label
+          >
+          <input
+            type="email"
+            formControlName="email"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            placeholder="example@company.com"
+          />
+        </div>
+        <div *ngIf="getError('email')" class="text-red-500 text-sm mt-1">
+          {{ getError("email") }}
+        </div>
+
+        <!-- Job Title -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600">Job Title</label>
+          <select
+            formControlName="jobTitle"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          >
+            <option value="">Select Job Title</option>
+            <option>Software Engineer</option>
+            <option>Senior Developer</option>
+            <option>Team Lead</option>
+            <option>HR Executive</option>
+          </select>
+        </div>
+        <div *ngIf="getError('jobTitle')" class="text-red-500 text-sm mt-1">
+          {{ getError("jobTitle") }}
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600">Department</label>
+          <select
+            formControlName="department"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          >
+            <option value="">Select Department</option>
+            <option>IT</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Sales</option>
+          </select>
+        </div>
+        <div *ngIf="getError('department')" class="text-red-500 text-sm mt-1">
+          {{ getError("department") }}
+        </div>
+
+        <!-- Role -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600">Role</label>
+          <select
+            formControlName="role"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          >
+            <option value="">Select Role</option>
+            <option>Admin</option>
+            <option>Manager</option>
+            <option>Employee</option>
+          </select>
+        </div>
+        <div *ngIf="getError('role')" class="text-red-500 text-sm mt-1">
+          {{ getError("role") }}
+        </div>
+
+        <!-- Gender -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600">Gender</label>
+          <select
+            formControlName="gender"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          >
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div *ngIf="getError('gender')" class="text-red-500 text-sm mt-1">
+          {{ getError("gender") }}
+        </div>
+
+        <!-- Salary -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600">Salary</label>
+          <input
+            type="number"
+            formControlName="salary"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            placeholder="₹ Salary"
+          />
+        </div>
+        <div *ngIf="getError('salary')" class="text-red-500 text-sm mt-1">
+          {{ getError("salary") }}
+        </div>
+
+        <!-- Mobile -->
+        <div>
+          <label class="text-sm font-semibold text-gray-600"
+            >Mobile Number</label
+          >
+          <input
+            formControlName="mobileNo"
+            class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            placeholder="10-digit mobile number"
+          />
+        </div>
+        <div *ngIf="getError('mobileNo')" class="text-red-500 text-sm mt-1">
+          {{ getError("mobileNo") }}
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div>
+        <label class="text-sm font-semibold text-gray-600">Address</label>
+        <textarea
+          formControlName="address"
+          rows="3"
+          class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+          placeholder="Enter full address"
+        ></textarea>
+      </div>
+      <div *ngIf="getError('address')" class="text-red-500 text-sm mt-1">
+        {{ getError("address") }}
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-4 pt-6">
+        <button
+          type="button"
+          routerLink="/EmpList"
+          class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 hover:bg-gray-100 transition"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:opacity-90 transition shadow-lg"
+        >
+          💾 Update Employee
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
