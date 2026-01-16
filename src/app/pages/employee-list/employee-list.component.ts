@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Employee } from 'src/app/models/Employee.model';
+import { AuthService } from 'src/app/services/auth.service';
 import { EmployeeService } from 'src/app/services/employee.service';
 @Component({
   selector: 'app-employee-list',
@@ -22,7 +23,7 @@ export class EmployeeListComponent implements OnInit {
   direction: 'asc' | 'desc' = 'asc';
 
   totalPages = 0;
-  constructor(private employeeService: EmployeeService) { }
+  constructor(private employeeService: EmployeeService,public authService:AuthService) { }
   ngOnInit(): void {
     this.loadEmployees();
   }

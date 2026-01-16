@@ -15,9 +15,9 @@ theColor:string='blue';
 
   constructor(private authservice:AuthService){}
 
-  show(){
-    this.users=this.authservice.show();
-  }
+  // show(){
+  //   this.users=this.authservice.show();
+  // }
   changeColor(){
     this.theColor='green';
   }

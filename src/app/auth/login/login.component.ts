@@ -18,13 +18,13 @@ constructor(
 ) {}
 
 login() {
-  const success = this.authService.login(this.username, this.password);
-
-  if (success) {
-    this.router.navigate(['/EmpList']); 
-  } else {
-    alert('Invalid credentials. Please register.');
-    this.router.navigate(['/register']);  
-  }
+  this.authService.login(this.username, this.password).subscribe({
+    next: () => {
+      this.authService.checkSession();
+      this.router.navigate(['/EmpList']);
+    },
+    error: () => alert('Invalid credentials')
+  });
 }
+
 }

@@ -3,13 +3,21 @@ import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+  templateUrl: './header.component.html'
 })
 export class HeaderComponent {
 
-  constructor(public authService:AuthService){}
-  logout(){
+  isLoggedIn$ = this.authService.isLoggedIn();
+  role$ = this.authService.getRole();
+  message$ = this.authService.getMessage();
+
+  constructor(public authService: AuthService) {}
+
+  logout() {
     this.authService.logout();
+  }
+
+  isAdmin(role: string | null): boolean {
+    return role === 'ROLE_ADMIN';
   }
 }

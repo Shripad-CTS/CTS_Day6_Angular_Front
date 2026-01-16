@@ -13,28 +13,30 @@ export class EmployeeService {
   constructor(private http: HttpClient) { }
 
   getEmployeeDetail(id: string): Observable<Employee> {
-    return this.http.get<Employee>(`${this.apiUrl}/EmployeeDetails/${id}`);
+    return this.http.get<Employee>(`${this.apiUrl}/EmployeeDetails/${id}`,{ withCredentials: true });
   }
 
   saveEmployee(employee: Employee): Observable<Employee> {
-    return this.http.post<Employee>(`${this.apiUrl}/saveForm`, employee);
+    return this.http.post<Employee>(`${this.apiUrl}/saveForm`, employee,{ withCredentials: true });
   }
 
   getEmployeesWithParam(params: any): Observable<EmployeePage> {
-    return this.http.get<EmployeePage>(`${this.apiUrl}/search/`, { params });
+    return this.http.get<EmployeePage>(`${this.apiUrl}/search`, { params ,
+        withCredentials: true });
   }
 
   getEmployeeWithCSV(params: any) {
     return this.http.get(`${this.apiUrl}/export/csv`, {
       params,
-      responseType: 'blob'
+      responseType: 'blob',
+        withCredentials: true
     });
   }
 
   deleteEmployee(id:string){
-    return this.http.delete(`${this.apiUrl}/delete/${id}`);
+    return this.http.delete(`${this.apiUrl}/delete/${id}`,{ withCredentials: true });
   }
   updateEmployee(id:string,employee:Employee){
-    return this.http.put<Employee>(`${this.apiUrl}/updateEmp/${id}`,employee);
+    return this.http.put<Employee>(`${this.apiUrl}/updateEmp/${id}`,employee,{ withCredentials: true });
   }
 }

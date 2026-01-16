@@ -22,15 +22,19 @@ export class RegisterComponent {
 ) {}
 
 register() {
-  const success = this.authService.register({ ...this.user });
-
-  if (!success) {
-    alert('User already exists');
-    return;
-  }
-
-  alert('Registration successful. Please login.');
-  this.router.navigate(['/login']); 
+    this.authService.register(this.user).subscribe({
+      next: () => {
+        alert('Registration successful. Please login.');
+        this.router.navigate(['/login']);
+      },
+      error: (err:any) => {
+        if (err.status === 409) {
+          alert('User already exists');
+        } else {
+          alert('Registration failed');
+        }
+      }
+    });
 }
 
 

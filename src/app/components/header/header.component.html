@@ -1,36 +1,55 @@
 <nav class="flex items-center justify-between px-6 py-4 bg-gray-800 text-white">
   <h1 class="text-xl font-bold">Employee Management System</h1>
 
-  <div class="flex gap-4">
-    <button *ngIf="!authService.isLoggedIn()"
-      routerLink="/login"
-      class="px-4 py-2 bg-blue-500 rounded-lg hover:bg-blue-600 transition"
-    >
-      Login
-    </button>
+  <!-- LOGOUT / INFO MESSAGE -->
+  <p *ngIf="message$ | async as msg"
+     class="text-yellow-300 text-sm mx-4">
+    {{ msg }}
+  </p>
 
-    <button *ngIf="!authService.isLoggedIn()"
-      routerLink="/register"
-      class="px-4 py-2 bg-blue-500 rounded-lg hover:bg-blue-600 transition"
-    >
-      Register
-    </button>
+  <div class="flex gap-4 items-center">
 
-    <button *ngIf="authService.isLoggedIn()"
-      routerLink="/EmpList"
-      class="px-4 py-2 bg-blue-500 rounded-lg hover:bg-blue-600 transition"
-    >
-      View Employees
-    </button>
-     <button *ngIf="authService.isLoggedIn()"
-      routerLink="/employeeForm"
-      class="px-4 py-2 bg-blue-500 rounded-lg hover:bg-blue-600 transition"
-    >
-      Add Employees
-    </button>
-     <button *ngIf="authService.isLoggedIn()" (click)="logout()">
-      Logout
-    </button>
-   
+    <!-- NOT LOGGED IN -->
+    <ng-container *ngIf="!(isLoggedIn$ | async)">
+      <button
+        routerLink="/login"
+        class="px-4 py-2 bg-blue-500 rounded-lg">
+        Login
+      </button>
+
+      <button
+        routerLink="/register"
+        class="px-4 py-2 bg-blue-500 rounded-lg">
+        Register
+      </button>
+    </ng-container>
+
+    <!-- LOGGED IN -->
+    <ng-container *ngIf="isLoggedIn$ | async">
+
+      <!-- VIEW EMPLOYEES (USER + ADMIN) -->
+      <button
+        routerLink="/EmpList"
+        class="px-4 py-2 bg-blue-500 rounded-lg">
+        View Employees
+      </button>
+
+      <!-- ADMIN ONLY -->
+      <button
+        *ngIf="role$ | async as role"
+        [hidden]="!isAdmin(role)"
+        routerLink="/employeeForm"
+        class="px-4 py-2 bg-green-500 rounded-lg">
+        Add Employee
+      </button>
+
+      <button
+        (click)="logout()"
+        class="px-4 py-2 bg-red-500 rounded-lg">
+        Logout
+      </button>
+
+    </ng-container>
+
   </div>
 </nav>

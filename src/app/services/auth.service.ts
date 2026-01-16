@@ -1,38 +1,86 @@
 import { Injectable } from '@angular/core';
-import { User } from '../models/user.model';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  private users: User[] = [];
+  private baseUrl = 'http://localhost:8080/Springmvc_Mongo/auth';
 
-    private loggedIn = false;
+  private loggedIn$ = new BehaviorSubject<boolean>(false);
+  private role$ = new BehaviorSubject<string | null>(null);
+  private message$ = new BehaviorSubject<string | null>(null);
 
-  login(username: string, password: string): boolean {
-    const success = this.users.some(
-      u => u.username === username && u.password === password
+ constructor(
+    private http: HttpClient,
+    private router: Router
+  ) {
+    this.checkSession();
+  }
+
+  login(username: string, password: string) {
+    const body = new URLSearchParams();
+    body.set('username', username);
+    body.set('password', password);
+
+    return this.http.post(
+      `${this.baseUrl}/login`,
+      body.toString(),
+      {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        withCredentials: true
+      }
     );
-    this.loggedIn = success;
-    return success;
   }
 
   logout() {
-    this.loggedIn = false;
+    this.http.post(`${this.baseUrl}/logout`, {}, { withCredentials: true })
+      .subscribe(() => {
+        this.loggedIn$.next(false);
+        this.role$.next(null);
+        this.message$.next('You need to login');
+        this.router.navigate(['/login']);
+      });
   }
 
-  isLoggedIn(): boolean {
-    return this.loggedIn;
+  checkSession() {
+    this.http.get<any>(`${this.baseUrl}/me`, { withCredentials: true })
+      .pipe(catchError(() => of(null)))
+      .subscribe(user => {
+        if (user) {
+          this.loggedIn$.next(true);
+          this.role$.next(user.authorities?.[0]?.authority);
+        } else {
+          this.loggedIn$.next(false);
+          this.role$.next(null);
+        }
+      });
   }
 
-  register(user: any): boolean {
-    const exists = this.users.some(u => u.username === user.username);
-    if (exists) return false;
-    this.users.push(user);
-    return true;
+  isLoggedIn() {
+    return this.loggedIn$.asObservable();
   }
-  show(){
-    return this.users;
+
+  getRole() {
+    return this.role$.asObservable();
+  }
+
+  getMessage() {
+    return this.message$.asObservable();
+  }
+
+  register(user: any) {
+    return this.http.post(
+      `${this.baseUrl}/register`,
+      user,
+      {
+        headers: { 'Content-Type': 'application/json' },
+        withCredentials: true
+      }
+    );
   }
 }

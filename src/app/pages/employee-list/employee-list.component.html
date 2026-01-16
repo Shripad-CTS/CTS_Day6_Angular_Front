@@ -96,15 +96,22 @@
                 >
                   View
                 </button>
-                <button
-                  [routerLink]="['/edit', emp.id]"
-                  class="action-btn edit"
-                >
-                  Edit
-                </button>
-                <button (click)="deleteEmp(emp.id)" class="action-btn delete">
-                  Delete
-                </button>
+               <button
+  *ngIf="(authService.getRole() | async) === 'ROLE_ADMIN'"
+  [routerLink]="['/edit', emp.id]"
+  class="action-btn edit"
+>
+  Edit
+</button>
+
+<button
+  *ngIf="(authService.getRole() | async) === 'ROLE_ADMIN'"
+  (click)="deleteEmp(emp.id)"
+  class="action-btn delete"
+>
+  Delete
+</button>
+
               </div>
             </td>
           </tr>
