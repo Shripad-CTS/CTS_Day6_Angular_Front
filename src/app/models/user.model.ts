@@ -1,7 +1,5 @@
-export class User {
-  constructor(
-    public username: string,
-    public password: string,
-    public role?: string
-  ) {}
+export interface User {
+  email: string;
+  password: string;
+  mainRole: string;
 }

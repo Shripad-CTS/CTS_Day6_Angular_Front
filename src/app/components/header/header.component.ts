@@ -20,4 +20,12 @@ export class HeaderComponent {
   isAdmin(role: string | null): boolean {
     return role === 'ROLE_ADMIN';
   }
+
+  isManager(role: string) {
+  return role === 'ROLE_MANAGER';
+}
+
+isEmployee(role: string) {
+  return role === 'ROLE_EMPLOYEE';
+}
 }

@@ -24,32 +24,44 @@
       </button>
     </ng-container>
 
-    <!-- LOGGED IN -->
-    <ng-container *ngIf="isLoggedIn$ | async">
+   <!-- LOGGED IN -->
+<ng-container *ngIf="isLoggedIn$ | async">
 
-      <!-- VIEW EMPLOYEES (USER + ADMIN) -->
-      <button
-        routerLink="/EmpList"
-        class="px-4 py-2 bg-blue-500 rounded-lg">
-        View Employees
-      </button>
+  <ng-container *ngIf="role$ | async as role">
 
-      <!-- ADMIN ONLY -->
-      <button
-        *ngIf="role$ | async as role"
-        [hidden]="!isAdmin(role)"
-        routerLink="/employeeForm"
-        class="px-4 py-2 bg-green-500 rounded-lg">
-        Add Employee
-      </button>
+    <!-- EMPLOYEE -->
+    <button
+      *ngIf="isEmployee(role)"
+      routerLink="/profile"
+      class="px-4 py-2 bg-indigo-500 rounded-lg">
+      My Profile
+    </button>
 
-      <button
-        (click)="logout()"
-        class="px-4 py-2 bg-red-500 rounded-lg">
-        Logout
-      </button>
+    <!-- MANAGER + ADMIN -->
+    <button
+      *ngIf="isManager(role) || isAdmin(role)"
+      routerLink="/EmpList"
+      class="px-4 py-2 bg-blue-500 rounded-lg">
+      View Employees
+    </button>
 
-    </ng-container>
+    <!-- ADMIN ONLY -->
+    <button
+      *ngIf="isAdmin(role)"
+      routerLink="/employeeForm"
+      class="px-4 py-2 bg-green-500 rounded-lg">
+      Add Employee
+    </button>
+
+  </ng-container>
+
+  <button
+    (click)="logout()"
+    class="px-4 py-2 bg-red-500 rounded-lg">
+    Logout
+  </button>
+
+</ng-container>
 
   </div>
 </nav>

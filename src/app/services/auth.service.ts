@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { Employee } from '../models/Employee.model';
 
 @Injectable({
   providedIn: 'root'
@@ -72,6 +73,11 @@ export class AuthService {
   getMessage() {
     return this.message$.asObservable();
   }
+  getProfile() {
+  return this.http.get<Employee>('http://localhost:8080/Springmvc_Mongo/auth/profile',
+    { withCredentials: true });
+}
+
 
   register(user: any) {
     return this.http.post(

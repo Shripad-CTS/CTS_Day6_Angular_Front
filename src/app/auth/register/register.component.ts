@@ -10,11 +10,11 @@ import { Router } from '@angular/router';
 export class RegisterComponent {
 
   
-  user: User ={
-    username:'',
-    password:'',
-    role:''
-  };
+user = {
+  email: '',
+  password: ''
+};
+
 
      constructor(
   private authService: AuthService,

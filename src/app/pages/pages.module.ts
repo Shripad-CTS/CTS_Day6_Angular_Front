@@ -7,6 +7,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EmpDetailComponent } from './emp-detail/emp-detail.component';
 import { RouterModule } from '@angular/router';
 import { EditFormComponent } from './edit-form/edit-form.component';
+import { ProfileComponent } from './profile/profile.component';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import { EditFormComponent } from './edit-form/edit-form.component';
     EmployeeListComponent,
     AddFormComponent,
     EmpDetailComponent,
-    EditFormComponent
+    EditFormComponent,
+    ProfileComponent
 
   ],
   imports: [
